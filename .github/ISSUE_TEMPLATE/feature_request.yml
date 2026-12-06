@@ -1,0 +1,41 @@
+name: Feature request
+description: Propose a new capability, experiment or API change.
+title: "[feat] "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the research or engineering need before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Sketch the API or CLI you have in mind (a command line or a few lines of Python).
+      render: python
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which part of the project?
+      multiple: true
+      options:
+        - environment / scenario generator
+        - learner (MAPPO, reward, curriculum)
+        - CLI / config
+        - evaluation and reporting
+        - dashboard (browser prototype)
+        - packaging, docs, CI
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: I can open a PR for this
+        - label: I can help review or test

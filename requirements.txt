@@ -1,7 +1,4 @@
-# CPU-only PyTorch wheels — keeps CI image small.
+# Convenience file for CPU-only development.
+# The source of truth for dependencies is pyproject.toml.
 --extra-index-url https://download.pytorch.org/whl/cpu
-
-torch
-numpy
-pyyaml
-pytest
+-e .[dev]

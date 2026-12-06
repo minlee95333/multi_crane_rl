@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite it as below."
+title: "multi-crane-rl: Multi-crane lift scheduling with MAPPO"
+abstract: >-
+  A PyTorch multi-agent PPO implementation for scheduling multiple 50-ton mobile cranes on a
+  construction site. One crane is one agent, the action space is a Candidate-K slot so the
+  shared actor is independent of the number of lifts, hard lifting-radius overlaps are removed
+  with an action mask, and curriculum learning scales from 2 cranes/12 lifts to 4 cranes/36 lifts.
+type: software
+authors:
+  - family-names: Lee
+    given-names: Seungmin
+    email: minlee95333@gmail.com
+    affiliation: "Incheon National University"
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/minlee95333/multi_crane_rl"
+url: "https://github.com/minlee95333/multi_crane_rl"
+keywords:
+  - reinforcement learning
+  - multi-agent
+  - MAPPO
+  - construction management
+  - crane scheduling
+  - PyTorch
