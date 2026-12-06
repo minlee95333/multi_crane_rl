@@ -1,0 +1,22 @@
+site_name: multi-crane-rl
+repo_url: https://github.com/minlee95333/multi_crane_rl
+theme:
+  name: material
+nav:
+  - Getting started: index.md
+  - Python API: api.md
+  - Command line: cli.md
+  - Contribute:
+      - Project README: https://github.com/minlee95333/multi_crane_rl/blob/main/README.md
+      - Contributor guide: https://github.com/minlee95333/multi_crane_rl/blob/main/CONTRIBUTING.md
+      - Good first issues: good-first-issues.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            allow_inspection: false
+            show_if_no_docstring: true
+            show_source: false
