@@ -1,16 +1,37 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
-# Editor/tool state
+# Generated experiment output (use outputs/ or runs/ at the repo root; committed
+# reference results live in artifacts/ and are kept on purpose)
+/outputs/
+/runs/
+*.pt
+!artifacts/**/*.pt
+
+# Editor / tool state
 .claude/
 .vscode/
 .idea/
+*.swp
 
 # Node
 node_modules/
+npm-debug.log*
 
 # OS
 .DS_Store

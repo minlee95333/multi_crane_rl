@@ -1,4 +1,4 @@
-name: Test
+name: CI
 
 on:
   push:
@@ -6,13 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pytest:
-    name: Python regression tests
+    name: Python ${{ matrix.python-version }} tests
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}
@@ -20,16 +25,69 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install dependencies
+          cache-dependency-path: pyproject.toml
+      - name: Install (CPU PyTorch)
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev]"
       - name: Run pytest
-        run: pytest python_mappo/tests -v
+        run: pytest -q
 
-  node-syntax:
-    name: Browser-light JS syntax check
+  lint:
+    name: ruff
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests examples
+
+  build:
+    name: Build wheel and sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install build tooling and runtime deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu .
+      - name: Build
+        run: python -m build
+      - name: Twine metadata check
+        run: twine check dist/*
+      - name: Install the wheel and smoke-test the CLI
+        run: |
+          pip install --force-reinstall --no-deps dist/*.whl
+          multi-crane-rl --version
+          multi-crane-rl demo --set num_lifts=6 --policy nearest | head -5
+      - name: Assert the package does not ship models or experiment output
+        run: |
+          if unzip -l dist/*.whl | grep -E '\.(pt|onnx)$'; then
+            echo "model files must not be inside the wheel"; exit 1
+          fi
+          if unzip -l dist/*.whl | grep -q 'artifacts/'; then
+            echo "artifacts/ must not be inside the wheel"; exit 1
+          fi
+          unzip -l dist/*.whl | grep -q 'multi_crane_rl/data/config.yaml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+
+  dashboard:
+    name: Dashboard JS syntax and smoke test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

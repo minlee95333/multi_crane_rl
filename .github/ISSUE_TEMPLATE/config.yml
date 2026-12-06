@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Good first issues
+    url: https://github.com/minlee95333/multi_crane_rl/blob/main/docs/good-first-issues.md
+    about: Start here if you want a small, well-scoped contribution.
+  - name: Usage question
+    url: https://github.com/minlee95333/multi_crane_rl/issues/new
+    about: Ask how to run something, or share what you built with the package.

@@ -1,0 +1,28 @@
+{
+  "name": "crane-rl-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser prototype for multi-crane-rl: live simulation, Q-learning baseline and a light in-browser MAPPO. Visual reference for the PyTorch engine in src/multi_crane_rl.",
+  "scripts": {
+    "serve": "python3 app.py",
+    "test": "node --check curriculum_runs/crane_script.js && node --check curriculum_runs/smoke_async.js && node curriculum_runs/smoke_async.js",
+    "tunnel": "node tunnel.js"
+  },
+  "keywords": [
+    "reinforcement-learning",
+    "mappo",
+    "multi-agent",
+    "scheduling",
+    "crane"
+  ],
+  "author": "minlee95333",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minlee95333/multi_crane_rl.git",
+    "directory": "dashboard"
+  },
+  "dependencies": {
+    "localtunnel": "^2.0.2"
+  }
+}

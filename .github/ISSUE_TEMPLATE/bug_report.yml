@@ -1,0 +1,46 @@
+name: Bug report
+description: Something behaves differently from what the docs say (a metric, a seed, a crash).
+title: "[bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The scenario generator is deterministic, so a seed plus a config is almost always enough
+        to reproduce a problem. Please run the command with `--json` if it has that option.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The actual output, including the metric values you expected to differ.
+      placeholder: "`multi-crane-rl baselines --seed-count 10` reports hardMask=17 for nearest, but test_env expects hardExecuted=0 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and config
+      description: The exact command, plus the config file or `--set` overrides.
+      render: shell
+      placeholder: |
+        multi-crane-rl train --episodes 150 --outdir outputs/train --set num_cranes=4
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Output of `multi-crane-rl --version` (or the commit hash).
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, torch version, CPU/GPU.
+      placeholder: "macOS 15, Python 3.12.4, torch 2.5.1 (mps), M2"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Traceback or logs
+      render: shell
